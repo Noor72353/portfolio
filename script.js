@@ -1,3 +1,4 @@
+
 // =========================================================
 // PORTFOLIO WEBSITE JAVASCRIPT
 // =========================================================
@@ -15,24 +16,17 @@ if (menuToggle && navLinks) {
 
     function closeMenu() {
         navLinks.classList.remove("active");
-
+        menuToggle.classList.remove("active");
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
-
-        document.body.style.overflow = "";
     }
 
     function openMenu() {
         navLinks.classList.add("active");
-
+        menuToggle.classList.add("active");
         menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", "Close navigation menu");
-
-        document.body.style.overflow = "hidden";
     }
 
-    // Open and close the mobile navigation menu
-    menuToggle.addEventListener("click", (event) => {
+    menuToggle.addEventListener("click", function (event) {
         event.stopPropagation();
 
         if (navLinks.classList.contains("active")) {
@@ -42,15 +36,13 @@ if (menuToggle && navLinks) {
         }
     });
 
-    // Close the menu when a navigation link is clicked
-    navigationLinks.forEach((link) => {
-        link.addEventListener("click", () => {
-            closeMenu();
-        });
+    // Close menu when a navigation link is clicked
+    navigationLinks.forEach(function (link) {
+        link.addEventListener("click", closeMenu);
     });
 
-    // Close the menu when clicking outside it
-    document.addEventListener("click", (event) => {
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
         if (
             navLinks.classList.contains("active") &&
             !navLinks.contains(event.target) &&
@@ -60,14 +52,10 @@ if (menuToggle && navLinks) {
         }
     });
 
-    // Close the menu when Escape is pressed
-    document.addEventListener("keydown", (event) => {
-        if (
-            event.key === "Escape" &&
-            navLinks.classList.contains("active")
-        ) {
+    // Close menu with Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
             closeMenu();
-            menuToggle.focus();
         }
     });
 
@@ -75,37 +63,37 @@ if (menuToggle && navLinks) {
 
 
 // =========================================================
-// ACTIVE NAVIGATION SECTION
+// ACTIVE NAVIGATION LINK ON SCROLL
 // =========================================================
 
-const sections = document.querySelectorAll("main section");
+const sections = document.querySelectorAll("section[id]");
 
 function updateActiveNavigation() {
+
     let currentSection = "";
 
-    const scrollPosition = window.scrollY + 180;
+    sections.forEach(function (section) {
 
-    sections.forEach((section) => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.offsetHeight;
 
-        if (
-            scrollPosition >= sectionTop &&
-            scrollPosition < sectionTop + sectionHeight
-        ) {
+        if (window.scrollY >= sectionTop - 150) {
             currentSection = section.getAttribute("id");
         }
+
     });
 
-    navigationLinks.forEach((link) => {
+    navigationLinks.forEach(function (link) {
+
         link.classList.remove("active");
 
         const linkTarget = link.getAttribute("href");
 
-        if (linkTarget === `#${currentSection}`) {
+        if (linkTarget === "#" + currentSection) {
             link.classList.add("active");
         }
+
     });
+
 }
 
 window.addEventListener("scroll", updateActiveNavigation);
@@ -113,48 +101,50 @@ window.addEventListener("load", updateActiveNavigation);
 
 
 // =========================================================
-// SCROLL REVEAL ANIMATION
+// SCROLL REVEAL ANIMATIONS
 // =========================================================
 
 const revealElements = document.querySelectorAll(
-    ".about-content, " +
-    ".skill-category, " +
-    ".project-card, " +
-    ".education-item, " +
-    ".certificate-card, " +
-    ".achievement-card, " +
+    ".education-item, .project-card, .certification-card, " +
+    ".work-experience-item, .research-interest, .section-title, " +
     ".contact-content"
 );
-
-// Add the reveal class to selected elements
-revealElements.forEach((element) => {
-    element.classList.add("reveal");
-});
 
 if ("IntersectionObserver" in window) {
 
     const revealObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach((entry) => {
+        function (entries, observer) {
+
+            entries.forEach(function (entry) {
+
                 if (entry.isIntersecting) {
+
                     entry.target.classList.add("visible");
+
                     observer.unobserve(entry.target);
+
                 }
+
             });
+
         },
         {
             threshold: 0.12
         }
     );
 
-    revealElements.forEach((element) => {
+    revealElements.forEach(function (element) {
+
+        element.classList.add("reveal");
+
         revealObserver.observe(element);
+
     });
 
 } else {
 
     // Fallback for browsers without IntersectionObserver
-    revealElements.forEach((element) => {
+    revealElements.forEach(function (element) {
         element.classList.add("visible");
     });
 
@@ -165,44 +155,64 @@ if ("IntersectionObserver" in window) {
 // BACK TO TOP BUTTON
 // =========================================================
 
-const backToTop = document.querySelector("#backToTop");
+const backToTopButton = document.querySelector(".back-to-top");
 
-if (backToTop) {
+if (backToTopButton) {
 
-    // Show or hide the button based on scroll position
-    window.addEventListener("scroll", () => {
-        if (window.scrollY > 500) {
-            backToTop.classList.add("visible");
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 400) {
+            backToTopButton.classList.add("show");
         } else {
-            backToTop.classList.remove("visible");
+            backToTopButton.classList.remove("show");
         }
+
     });
 
-    // Smoothly scroll to the top when clicked
-    backToTop.addEventListener("click", () => {
+    backToTopButton.addEventListener("click", function () {
+
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
+
     });
 
 }
 
 
 // =========================================================
-// PAGE LOADING SCREEN
+// PAGE LOADER
 // =========================================================
 
 function hidePageLoader() {
-    const pageLoader = document.querySelector("#pageLoader");
 
-    if (pageLoader) {
-        pageLoader.classList.add("hidden");
+    const loader = document.querySelector(".page-loader");
+
+    if (loader) {
+
+        loader.classList.add("hidden");
+
+        // Remove loader after transition
+        setTimeout(function () {
+
+            if (loader.parentNode) {
+                loader.parentNode.removeChild(loader);
+            }
+
+        }, 600);
+
     }
+
 }
 
-// Hide the loader when the page finishes loading
+// Hide loader when page has fully loaded
 window.addEventListener("load", hidePageLoader);
 
-// Safety fallback in case another resource loads slowly
+// Fallback in case the load event takes too long
 setTimeout(hidePageLoader, 2000);
+
+
+// =========================================================
+// END OF PORTFOLIO JAVASCRIPT
+// =========================================================

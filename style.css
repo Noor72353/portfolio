@@ -676,74 +676,6 @@ section {
 
 
 /* =========================================================
-   ABOUT
-   ========================================================= */
-
-#about {
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-}
-
-.about-content {
-    max-width: 950px;
-
-    margin: 0 auto;
-
-    padding: 42px 48px;
-
-    background:
-        rgba(255, 255, 255, 0.96);
-
-    border:
-        1px solid #e2e8f0;
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 10px 35px
-        rgba(15, 23, 42, 0.07);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease,
-        border-color 0.3s ease;
-}
-
-.about-content:hover {
-    transform:
-        translateY(-5px);
-
-    border-color:
-        #bfdbfe;
-
-    box-shadow:
-        0 18px 42px
-        rgba(15, 23, 42, 0.11);
-}
-
-.about-content p {
-    margin-bottom: 22px;
-
-    color: #475569;
-
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.about-content p:last-child {
-    margin-bottom: 0;
-}
-
-.about-content strong {
-    color: inherit;
-    font-weight: inherit;
-}
-
-
-/* =========================================================
    SKILLS
    ========================================================= */
 
@@ -1476,42 +1408,6 @@ section {
 
     transform:
         translateY(-2px);
-}
-
-
-/* =========================================================
-   CV / RESUME
-   ========================================================= */
-
-#cv .education-container {
-    display:
-        grid;
-
-    grid-template-columns:
-        repeat(
-            2,
-            minmax(
-                0,
-                360px
-            )
-        );
-
-    justify-content:
-        center;
-
-    gap:
-        24px;
-
-    margin-top:
-        30px;
-}
-
-#cv .education-item {
-    width:
-        100%;
-
-    min-width:
-        0;
 }
 
 
@@ -3026,28 +2922,7 @@ button:focus:not(:focus-visible) {
         margin-bottom:
             38px;
     }
-
-
-    /* ABOUT */
-
-    .about-content {
-        padding:
-            30px 25px;
-
-        border-radius:
-            15px;
-    }
-
-    .about-content p {
-        font-size:
-            16px;
-
-        line-height:
-            1.8;
-    }
-
-
-    /* SKILLS */
+/* SKILLS */
 
     .skills-container {
         grid-template-columns:
@@ -3116,40 +2991,7 @@ button:focus:not(:focus-visible) {
         font-size:
             18px;
     }
-
-
-    /* CV */
-
-    #cv .education-container {
-        grid-template-columns:
-            1fr;
-
-        width:
-            100%;
-
-        max-width:
-            950px;
-
-        margin:
-            30px auto 0;
-
-        gap:
-            18px;
-    }
-
-    #cv .education-item {
-        width:
-            100%;
-
-        max-width:
-            none;
-
-        padding:
-            23px;
-    }
-
-
-    /* CERTIFICATES */
+/* CERTIFICATES */
 
     .certificates-container {
         grid-template-columns:
@@ -3419,17 +3261,7 @@ button:focus:not(:focus-visible) {
         padding-right:
             15px;
     }
-
-
-    /* ABOUT */
-
-    .about-content {
-        padding:
-            23px 18px;
-    }
-
-
-    /* SKILLS */
+/* SKILLS */
 
     .skill-category {
         padding:
@@ -3472,14 +3304,7 @@ button:focus:not(:focus-visible) {
 
 
     /* CV */
-
-    #cv .education-item {
-        padding:
-            21px;
-    }
-
-
-    /* CERTIFICATES */
+/* CERTIFICATES */
 
     .certificate-card {
         padding:
@@ -3675,61 +3500,311 @@ section {
 }
 
 /* =========================================================
-   CONSISTENT BLUE HOVER LINE FOR PORTFOLIO CARDS
+   CONSISTENT BLUE HOVER LINE FOR ALL PORTFOLIO CARDS
    ========================================================= */
 
-/* Apply the hover-line effect to remaining portfolio cards */
-.about-content,
+/* Skills and Projects already use this same blue top-line effect.
+   Extend it to Education, Experience, Achievements and Contact cards. */
 .education-item,
+.contact-content,
 .achievement-card,
 .certificate-card,
-.contact-content,
-.work-experience-item,
-#about .about-card,
 #achievements .achievement-item,
 #certificates .certificate-item,
-#languages .language-card,
-#cv .cv-card {
+#languages .language-card {
     position: relative;
     overflow: hidden;
 }
 
-/* Blue line at the top of each card */
-.about-content::before,
 .education-item::before,
+.contact-content::before,
 .achievement-card::before,
 .certificate-card::before,
-.contact-content::before,
-.work-experience-item::before,
-#about .about-card::before,
 #achievements .achievement-item::before,
 #certificates .certificate-item::before,
-#languages .language-card::before,
-#cv .cv-card::before {
+#languages .language-card::before {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 3px;
-    background: #3b82f6;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s ease;
     pointer-events: none;
+    z-index: 2;
 }
 
-/* Reveal the blue line when hovering over a card */
-.about-content:hover::before,
 .education-item:hover::before,
+.contact-content:hover::before,
 .achievement-card:hover::before,
 .certificate-card:hover::before,
-.contact-content:hover::before,
-.work-experience-item:hover::before,
-#about .about-card:hover::before,
 #achievements .achievement-item:hover::before,
 #certificates .certificate-item:hover::before,
-#languages .language-card:hover::before,
-#cv .cv-card:hover::before {
+#languages .language-card:hover::before {
     transform: scaleX(1);
+}
+
+/* =========================================================
+   COMBINED HONOURS, AWARDS & CERTIFICATIONS SECTION
+   ========================================================= */
+
+.recognition-subheading {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    color: #1e3a8a;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+#achievements .education-container + .recognition-subheading {
+    margin-top: 52px;
+}
+
+@media (max-width: 768px) {
+    .recognition-subheading {
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    #achievements .education-container + .recognition-subheading {
+        margin-top: 40px;
+    }
+}
+
+
+/* =========================================================
+   EDUCATION DOCUMENT LINKS + HERO ACADEMIC CV BUTTON
+   ========================================================= */
+.education-document-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.education-document-links a {
+    max-width: 100%;
+    text-align: center;
+}
+
+.work-experience-item .status-ongoing {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    white-space: normal;
+    text-align: center;
+}
+
+.home-buttons a.social-button.cv-button {
+    background: #2563eb !important;
+    background-image: none !important;
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+.home-buttons a.social-button.cv-button:hover {
+    background: #1d4ed8 !important;
+    background-image: none !important;
+    background-color: #1d4ed8 !important;
+    color: #ffffff !important;
+    border: none !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.20) !important;
+}
+
+
+
+
+/* =========================================================
+   EDUCATION COMPLETION + CODEALPHA VERIFICATION LABELS
+   ========================================================= */
+.education-details .education-status {
+    padding: 6px 10px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 8px;
+    color: #047857;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.work-experience-item .verification-link {
+    display: inline-block;
+    margin-top: 18px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.work-experience-item .verification-link:hover {
+    background: #d1fae5;
+    color: #047857;
+    transform: translateY(-2px);
+}
+
+/* Keep the two university document links on one compact line. */
+.education-document-links {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.education-document-links a {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .education-document-links {
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    .education-document-links a {
+        flex: 0 1 auto;
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   POLISHED, RESPONSIVE TOP NAVIGATION
+   ========================================================= */
+
+.nav-links li a {
+    border-radius: 7px;
+    transition: color 0.25s ease, background-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background-color: rgba(239, 246, 255, 0.72);
+}
+
+@media (min-width: 769px) {
+    nav {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .nav-links {
+        row-gap: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        padding: 14px 20px 22px;
+        border-top: 1px solid rgba(226, 232, 240, 0.9);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.10);
+    }
+
+    .nav-links li {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .nav-links li a {
+        display: block;
+        width: 100%;
+        padding: 10px 14px;
+        text-align: center;
+        border-radius: 9px;
+    }
+
+    .nav-links li a::after {
+        display: none;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+        background: #eff6ff;
+        color: #1d4ed8;
+        transform: none;
+    }
+
+    .menu-toggle {
+        border: 1px solid #dbeafe;
+        background: rgba(239, 246, 255, 0.75);
+        border-radius: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .education-item::before,
+    .contact-content::before,
+    .achievement-card::before,
+    .certificate-card::before,
+    #achievements .achievement-item::before,
+    #certificates .certificate-item::before,
+    #languages .language-card::before {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   EDUCATION + CERTIFICATION LABEL ALIGNMENT
+   ========================================================= */
+
+/* Keep institution names visually consistent across education cards. */
+#education .education-institution {
+    min-height: 2.8em;
+    display: block;
+    line-height: 1.5;
+}
+
+/* Keep certification provider labels uniform and on one line. */
+.certificate-list .education-institution {
+    min-height: 1.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #475569;
+}
+
+.certificate-list .education-header > div {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/* A single-line research-interest strip that scales down on narrow screens. */
+.hero-focus {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: clamp(9px, 2.1vw, 20px);
+    letter-spacing: -0.025em;
+}
+
+@media (max-width: 600px) {
+    #education .education-institution {
+        min-height: 2.8em;
+        font-size: 13px;
+    }
+
+    .certificate-list .education-institution {
+        font-size: 13px;
+    }
+
+    .hero-focus {
+        font-size: clamp(8.5px, 2.7vw, 15px) !important;
+        padding: 5px 8px;
+        letter-spacing: -0.04em;
+    }
 }
